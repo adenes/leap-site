@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Leap for iPhone</title>
+  <meta name="description" content="Privacy Policy for Leap on iPhone: offline-first local storage, optional zero-account iCloud Key-Value Sync, Apple StoreKit in-app purchases, and zero third-party tracking or analytics.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1791a3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2134">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)" href="assets/favicon-light.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="assets/favicon-dark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient Living Pond Backdrop -->
+  <div class="pond-backdrop" aria-hidden="true">
+    <div class="pond-caustic pond-caustic--1"></div>
+    <div class="pond-caustic pond-caustic--2"></div>
+    <div class="pond-caustic pond-caustic--3"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--tl"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--br"></div>
+    <div class="pond-firefly pond-firefly--1"></div>
+    <div class="pond-firefly pond-firefly--2"></div>
+    <div class="pond-firefly pond-firefly--3"></div>
+    <div class="pond-firefly pond-firefly--4"></div>
+    <div class="pond-firefly pond-firefly--5"></div>
+  </div>
+
+  <!-- Shared Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+            <img class="brand-icon" src="assets/app-icon-light.png" alt="Leap app icon" width="40" height="40">
+          </picture>
+          <span class="brand-wordmark">LEAP</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Overview</a>
+          <a class="nav-link" href="support.html">Support</a>
+          <a class="nav-link is-active" href="privacy.html" aria-current="page">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <!-- Header Summary Card -->
+      <section class="pond-card page-hero" aria-labelledby="privacy-title">
+        <p class="section-eyebrow">Privacy First by Design</p>
+        <h1 id="privacy-title">Privacy Policy</h1>
+        <span class="effective-date">Effective Date: December 18, 2026</span>
+        <p style="max-width: 72ch;">
+          Leap is built as an offline-first puzzle app with no accounts, no ads, and no tracking. This Privacy Policy explains how Leap handles your puzzle progress, optional iCloud sync, App Store purchases, and support emails.
+        </p>
+
+        <div class="glance-grid">
+          <div class="pond-well glance-item">
+            <strong>No Accounts</strong>
+            <span>No sign-up, login, or personal profile is ever required.</span>
+          </div>
+          <div class="pond-well glance-item">
+            <strong>Zero Third-Party SDKs</strong>
+            <span>No analytics, ad networks, crash trackers, or data brokers.</span>
+          </div>
+          <div class="pond-well glance-item">
+            <strong>Local-First Storage</strong>
+            <span>Progress stays on your iPhone, with optional Apple iCloud sync.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Policy Sections -->
+      <article class="section pond-card prose-card">
+        <div class="prose">
+          <section aria-labelledby="overview-sec">
+            <h2 id="overview-sec">1. Overview</h2>
+            <p>
+              Leap ("the App") is a spatial logic puzzle game for iPhone. The developer does not operate backend servers that collect, store, or profile your gameplay or personal information. All puzzles are generated and solved directly on your device.
+            </p>
+          </section>
+
+          <section aria-labelledby="device-data-sec">
+            <h2 id="device-data-sec">2. Data Stored On Your Device</h2>
+            <p>
+              To preserve your progress between sessions without an account, Leap stores gameplay and preference data locally on your iPhone:
+            </p>
+            <ul>
+              <li><strong>Gameplay &amp; Progress File (Application Support):</strong> Completed board codes (<code>XXXX-XXXX</code>), difficulty tiers, solve times, undo/reset counts, flawless completion status, solution trails for the Pond Journal, daily completion streaks, any active mid-game session, tutorial completion state, and in-app settings (appearance theme, sound, haptics, timer visibility, hint preferences, and iCloud Sync toggle).</li>
+              <li><strong>App Preferences &amp; Purchase Cache (UserDefaults):</strong> A cached flag indicating whether your Apple Account holds the one-time LEAP+ unlock for offline availability, plus a local count of voluntary appreciation tips made in the Indie Tip Jar.</li>
+            </ul>
+            <p>
+              This data never leaves your device unless you choose to enable iCloud Sync (described below). Deleting Leap from your iPhone removes all locally stored app data.
+            </p>
+          </section>
+
+          <section aria-labelledby="icloud-sec">
+            <h2 id="icloud-sec">3. Optional iCloud Sync (LEAP+)</h2>
+            <p>
+              If you unlock <strong>LEAP+</strong> and keep <strong>Sync Pond Across Devices</strong> enabled, Leap uses Apple's built-in iCloud Key-Value Storage (<code>NSUbiquitousKeyValueStore</code>) to sync a compact, LZFSE-compressed snapshot of your solved board records, daily streaks, and preferences across devices signed in to your Apple Account.
+            </p>
+            <ul>
+              <li>Transient in-progress puzzle sessions and derivable Pond Journal solution paths are stripped from the synced snapshot to keep synced data minimal.</li>
+              <li>The developer has zero access to your iCloud account, Apple Account identity, or synced iCloud data.</li>
+              <li>iCloud storage and transmission are managed and encrypted by Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple's Privacy Policy</a>.</li>
+              <li>You can turn off iCloud Sync at any time inside Leap under <strong>Settings &rarr; iCloud Sync</strong>, or manage iCloud app access in iOS <strong>Settings</strong>.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="storekit-sec">
+            <h2 id="storekit-sec">4. In-App Purchases (Apple StoreKit)</h2>
+            <p>
+              Leap offers a single optional one-time Non-Consumable purchase (<strong>LEAP+</strong>, with Apple Family Sharing support) and optional voluntary Consumable tips in the <strong>Indie Tip Jar</strong>. Leap does not offer auto-renewing subscriptions.
+            </p>
+            <p>
+              All transactions, receipts, entitlement verification, and purchase restoration are handled directly by Apple via StoreKit 2 and the App Store. Leap does not collect or receive your name, billing address, payment card details, or Apple Account credentials.
+            </p>
+          </section>
+
+          <section aria-labelledby="clipboard-sec">
+            <h2 id="clipboard-sec">5. Clipboard Access (Board Codes)</h2>
+            <p>
+              Leap accesses the system clipboard only when you explicitly tap <strong>Copy Code</strong> or <strong>Paste</strong> inside the Board Code sheet (or tap share/copy controls on a completed board). When you tap <strong>Paste</strong>, Leap checks your clipboard locally on-device solely to extract an 8-character board code (<code>XXXX-XXXX</code>). Clipboard contents are never logged, stored, or transmitted over any network.
+            </p>
+          </section>
+
+          <section aria-labelledby="third-party-sec">
+            <h2 id="third-party-sec">6. Third-Party Services, Analytics &amp; Tracking</h2>
+            <p>
+              Leap contains <strong>no third-party SDKs, no analytics frameworks, no advertising networks, no crash-reporting SDKs, and no cross-app tracking</strong>. Leap does not track users across apps or websites and does not share or sell any data with third parties.
+            </p>
+            <p>
+              If you have enabled Apple's system-wide diagnostics setting in iOS, Apple may provide aggregated, anonymized crash logs or App Store metrics to developers through App Store Connect in accordance with your iOS privacy preferences.
+            </p>
+          </section>
+
+          <section aria-labelledby="support-email-sec">
+            <h2 id="support-email-sec">7. Support Communications</h2>
+            <p>
+              If you email support at <a href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Support">TODO_SUPPORT_EMAIL</a>, we receive your email address and the contents of your message solely to respond to your inquiry and troubleshoot your issue. Support emails are never used for marketing, sold, or shared with third parties, and you may request deletion of your support correspondence at any time by writing to <a href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Data%20Deletion%20Request">TODO_SUPPORT_EMAIL</a>.
+            </p>
+          </section>
+
+          <section aria-labelledby="children-sec">
+            <h2 id="children-sec">8. Children's Privacy</h2>
+            <p>
+              Leap does not knowingly collect personal information from anyone, including children under 13 (or the applicable age of digital consent in your region). Because the app has no accounts, social feeds, or analytics, no personal data is gathered through normal gameplay. If a child sends an email to <a href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Privacy%20Inquiry">TODO_SUPPORT_EMAIL</a>, we will promptly delete the correspondence upon notice or request from a parent or guardian.
+            </p>
+          </section>
+
+          <section aria-labelledby="changes-sec">
+            <h2 id="changes-sec">9. Changes to This Policy</h2>
+            <p>
+              If Leap's features or privacy practices change in a future update, we will update this page and revise the Effective Date at the top of this policy.
+            </p>
+          </section>
+
+          <section aria-labelledby="contact-sec">
+            <h2 id="contact-sec">10. Contact Us</h2>
+            <p>
+              If you have questions about this Privacy Policy or wish to request deletion of any support correspondence, please contact us at <a href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Privacy%20Inquiry">TODO_SUPPORT_EMAIL</a> or visit our <a href="support.html">Support page</a>.
+            </p>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Leap</span>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Leap for iPhone</title>
+  <meta name="description" content="Get help with Leap for iPhone: contact support, restore your one-time LEAP+ purchase, share offline board codes, and configure iCloud Sync or gameplay preferences.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1791a3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2134">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)" href="assets/favicon-light.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="assets/favicon-dark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient Living Pond Backdrop -->
+  <div class="pond-backdrop" aria-hidden="true">
+    <div class="pond-caustic pond-caustic--1"></div>
+    <div class="pond-caustic pond-caustic--2"></div>
+    <div class="pond-caustic pond-caustic--3"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--tl"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--br"></div>
+    <div class="pond-firefly pond-firefly--1"></div>
+    <div class="pond-firefly pond-firefly--2"></div>
+    <div class="pond-firefly pond-firefly--3"></div>
+    <div class="pond-firefly pond-firefly--4"></div>
+    <div class="pond-firefly pond-firefly--5"></div>
+  </div>
+
+  <!-- Shared Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+            <img class="brand-icon" src="assets/app-icon-light.png" alt="Leap app icon" width="40" height="40">
+          </picture>
+          <span class="brand-wordmark">LEAP</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Overview</a>
+          <a class="nav-link is-active" href="support.html" aria-current="page">Support</a>
+          <a class="nav-link" href="privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <!-- Contact Support Section -->
+      <section class="pond-card page-hero" aria-labelledby="support-title">
+        <p class="section-eyebrow">We Are Here to Help</p>
+        <h1 id="support-title">Leap Support</h1>
+        <p style="max-width: 68ch;">
+          Have a question about a puzzle board, restoring LEAP+, iCloud Sync, or accessibility? Reach out directly by email and we will get back to you as soon as possible.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Support">Email Support</a>
+          <a class="email-display" href="mailto:TODO_SUPPORT_EMAIL?subject=Leap%20Support">TODO_SUPPORT_EMAIL</a>
+        </div>
+
+        <div class="pond-well">
+          <strong>Helpful details to include:</strong> If you are writing about a specific puzzle, tap the board code pill at the top of the screen (for example, <code>K7M2-X9Q4</code>) and include it along with your iPhone model and iOS version.
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section" aria-labelledby="faq-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Common Questions</p>
+            <h2 id="faq-heading" style="margin-bottom: 0;">Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <article class="pond-card faq-item" id="restore-purchase">
+            <h3>How do I restore my purchase?</h3>
+            <p>
+              If you previously unlocked <strong>LEAP+</strong> on another iPhone, reinstalled Leap, or share purchases through Apple Family Sharing, you can restore your unlock anytime at no charge:
+            </p>
+            <ol style="padding-left: 1.35rem; margin-bottom: 0.75rem;">
+              <li>Make sure your iPhone is signed in to the same Apple Account used for the original purchase (or a linked Family Sharing account).</li>
+              <li>Open <strong>Leap</strong>, tap the gear icon in the top-right corner to open <strong>Settings</strong>, and tap <strong>Restore</strong> in the LEAP+ card (or tap <strong>Restore Purchases</strong> on the LEAP+ unlock screen).</li>
+            </ol>
+            <p>
+              <em>Note:</em> Voluntary tips in <strong>Settings &rarr; Indie Tip Jar</strong> (Pond Pebble, Lotus Bloom, Golden Frog) are consumable appreciation purchases and are not restored across reinstalls.
+            </p>
+          </article>
+
+          <article class="pond-card faq-item" id="billing-and-subscriptions">
+            <h3>Is LEAP+ a subscription? How do I manage billing or request a refund?</h3>
+            <p>
+              No—Leap has <strong>no auto-renewing subscriptions</strong>. <strong>LEAP+</strong> is a single one-time purchase that stays unlocked forever, and there is no recurring plan to cancel.
+            </p>
+            <p>
+              All purchases are processed securely by Apple through the App Store. To view your purchase receipt, check Family Sharing eligibility, or request a refund from Apple, visit <a href="https://reportaproblem.apple.com/" rel="noopener noreferrer">reportaproblem.apple.com</a> or open iOS <strong>Settings &rarr; [Your Name] &rarr; Media &amp; Purchases &rarr; Purchase History</strong>.
+            </p>
+          </article>
+
+          <article class="pond-card faq-item" id="board-codes">
+            <h3>How do Board Codes (<code>XXXX-XXXX</code>) work offline?</h3>
+            <p>
+              Every puzzle in Leap has a deterministic 8-character code (such as <code>K7M2-X9Q4</code>) that encodes its difficulty tier, seed, and an integrity checksum. Because the puzzle is generated deterministically from that code on your iPhone, you can copy or enter any friend's code and play the exact same pond with zero internet connection.
+            </p>
+            <p>
+              Tap the board code pill in the top utility bar to copy the active code or paste a code from your clipboard.
+            </p>
+          </article>
+
+          <article class="pond-card faq-item" id="icloud-sync">
+            <h3>How does iCloud Sync work, and do I need an account?</h3>
+            <p>
+              Leap never asks you to create a username, password, or email profile. With <strong>LEAP+</strong>, optional <strong>Automatic iCloud Sync</strong> uses Apple's encrypted iCloud Key-Value Storage (tied strictly to your iPhone's system iCloud sign-in) to merge your completed boards, daily streaks, best times, and settings across devices.
+            </p>
+            <p>
+              You can turn iCloud Sync on or off—or trigger an immediate <strong>Sync Now</strong>—at any time in <strong>Settings &rarr; iCloud Sync</strong>.
+            </p>
+          </article>
+
+          <article class="pond-card faq-item" id="sync-troubleshooting">
+            <h3>Why isn't my progress syncing between devices?</h3>
+            <p>If your streaks or solved boards haven't appeared on another device yet, check the following:</p>
+            <ul style="padding-left: 1.35rem;">
+              <li>Both devices have <strong>LEAP+</strong> active (tap <strong>Settings &rarr; Restore</strong> if needed) and are signed into the same iCloud account in iOS <strong>Settings</strong>.</li>
+              <li><strong>Sync Pond Across Devices</strong> is switched on in Leap's <strong>Settings &rarr; iCloud Sync</strong>, and the device has an active network connection.</li>
+              <li>Tap <strong>Sync Now</strong> inside <strong>Settings &rarr; iCloud Sync</strong> on both devices to trigger an immediate merge.</li>
+            </ul>
+          </article>
+
+          <article class="pond-card faq-item" id="customization">
+            <h3>How do I customize Hints, Sound, Haptics, Timer, or Themes?</h3>
+            <p>
+              Open <strong>Settings</strong> from the top-right gear icon to switch between <strong>Auto</strong>, <strong>Sunlit</strong> (Light), and <strong>Firefly</strong> (Dark) pond themes, toggle <strong>Pond Sounds</strong> (which always respects your iPhone Silent switch), toggle <strong>Tactile Haptics</strong> or <strong>Show Timer</strong>, and control <strong>Stranded Pad Warnings</strong> or <strong>Peek Connections</strong>. You can also toggle Light/Dark pond themes directly from the sun/moon icon in the top bar, or replay the 3-step interactive tutorial anytime.
+            </p>
+          </article>
+
+          <article class="pond-card faq-item" id="offline">
+            <h3>Does Leap work completely offline?</h3>
+            <p>
+              Yes. Daily puzzles, Endless boards, Daily Archive calendar puzzles, Custom Practice generation, Pond Journal trail previews, and Board Code sharing all run locally on your iPhone with no internet connection required. Internet access is only needed when purchasing/restoring via the App Store or syncing with iCloud.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Leap</span>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

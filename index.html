@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leap — Offline Spatial Logic Puzzle for iPhone</title>
+  <meta name="description" content="Hop exact orthogonal distances across numbered lily pads, sink every tile behind you, and finish on the blooming lotus. Three free daily puzzles, shareable offline board codes, and zero ads.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1791a3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2134">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)" href="assets/favicon-light.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="assets/favicon-dark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient Living Pond Backdrop -->
+  <div class="pond-backdrop" aria-hidden="true">
+    <div class="pond-caustic pond-caustic--1"></div>
+    <div class="pond-caustic pond-caustic--2"></div>
+    <div class="pond-caustic pond-caustic--3"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--tl"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--br"></div>
+    <div class="pond-firefly pond-firefly--1"></div>
+    <div class="pond-firefly pond-firefly--2"></div>
+    <div class="pond-firefly pond-firefly--3"></div>
+    <div class="pond-firefly pond-firefly--4"></div>
+    <div class="pond-firefly pond-firefly--5"></div>
+  </div>
+
+  <!-- Shared Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+            <img class="brand-icon" src="assets/app-icon-light.png" alt="Leap app icon" width="40" height="40">
+          </picture>
+          <span class="brand-wordmark">LEAP</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link is-active" href="index.html" aria-current="page">Overview</a>
+          <a class="nav-link" href="support.html">Support</a>
+          <a class="nav-link" href="privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="pond-card hero-card" aria-labelledby="hero-title">
+        <div>
+          <div class="hero-brand-row">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+              <img class="hero-app-icon" src="assets/app-icon-light.png" alt="Leap frog perched on an emerald lily pad" width="68" height="68">
+            </picture>
+            <div>
+              <p class="section-eyebrow">iPhone Spatial Logic Puzzle</p>
+              <h1 id="hero-title" style="margin-bottom: 0;">Leap</h1>
+            </div>
+          </div>
+
+          <p class="hero-tagline">Jump exact distances, sink every lily pad, and finish on the blooming lotus.</p>
+
+          <p class="hero-lead">
+            Leap is a serene, offline-first puzzle crafted for portrait one-handed play on iPhone. Each leap follows the number beneath your frog, sinking the pad behind you so every board narrows into a crisp tactical deduction—with three fresh solver-verified daily ponds, shareable offline board codes, zero ads, and no accounts.
+          </p>
+
+          <div class="btn-row">
+            <!-- App Store download link can replace or sit beside this CTA once published:
+            <a class="btn btn-primary" href="https://apps.apple.com/app/idYOUR_APP_ID">Download on the App Store</a>
+            -->
+            <a class="btn btn-primary" href="#how-to-play">See How It Plays</a>
+            <a class="btn btn-secondary" href="support.html">Support &amp; FAQ</a>
+          </div>
+
+          <p class="hero-meta">For iPhone (iOS 17+) · Coming to the App Store · Free daily ponds with optional one-time LEAP+ unlock</p>
+        </div>
+
+        <!-- Living Pond 4x4 Mid-Game Showcase -->
+        <figure class="pond-showcase" aria-label="Example Leap 4 by 4 Warm-up puzzle showing a frog on a 2-jump lily pad about to vault to a highlighted target pad before reaching the goal lotus">
+          <div class="pond-hud">
+            <span class="pond-hud-status">
+              <span class="pond-hud-dot" aria-hidden="true"></span>
+              6 left
+            </span>
+            <span class="code-pill">K7M2-X9Q4</span>
+            <span class="badge-pebble">4×4 WARM-UP</span>
+          </div>
+
+          <div class="pond-board-wrap">
+            <!-- Shared SVG gradients for showcase board -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <defs>
+                <linearGradient id="leap-pad-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--pad-light)" />
+                  <stop offset="100%" stop-color="var(--pad-dark)" />
+                </linearGradient>
+                <radialGradient id="leap-lotus-pad" cx="38%" cy="34%" r="64%">
+                  <stop offset="0%" stop-color="var(--pad-light)" />
+                  <stop offset="100%" stop-color="var(--pad-dark)" />
+                </radialGradient>
+                <radialGradient id="leap-frog-grad" cx="44%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="var(--frog-main)" />
+                  <stop offset="68%" stop-color="var(--frog-main)" />
+                  <stop offset="100%" stop-color="var(--frog-shade)" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div class="pond-grid">
+              <!-- Row 0: All 4 sunken -->
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+
+              <!-- Row 1: (1,0) Frog on 2, (1,1) Pad 2, (1,2) Target Pad 2, (1,3) Goal Lotus -->
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="rotate(-125 50 50)">
+                      <path d="M 65 50 Q 82 47 93 40 A 45 45 0 1 0 93 60 Q 82 53 65 50 Z" fill="url(#leap-pad-grad)" stroke="var(--pad-rim)" stroke-width="2" />
+                      <path d="M 50 50 Q 64 60 80 74 M 50 50 Q 48 68 46 86 M 50 50 Q 32 60 20 72 M 50 50 Q 28 45 14 42 M 50 50 Q 36 28 28 16 M 50 50 Q 62 28 74 18" fill="none" stroke="var(--pad-vein)" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                    <!-- Hero Frog facing right toward (1,2) -->
+                    <g transform="translate(50 50) rotate(90)">
+                      <ellipse cx="-12" cy="12" rx="7" ry="6" transform="rotate(-32 -12 12)" fill="var(--frog-shade)" />
+                      <ellipse cx="12" cy="12" rx="7" ry="6" transform="rotate(32 12 12)" fill="var(--frog-shade)" />
+                      <ellipse cx="-14" cy="-9" rx="5" ry="4" transform="rotate(-22 -14 -9)" fill="var(--frog-shade)" />
+                      <ellipse cx="14" cy="-9" rx="5" ry="4" transform="rotate(22 14 -9)" fill="var(--frog-shade)" />
+                      <ellipse cx="0" cy="1" rx="20" ry="22" fill="url(#leap-frog-grad)" stroke="var(--frog-shade)" stroke-width="1.8" />
+                      <ellipse cx="0" cy="4" rx="9" ry="7" fill="var(--frog-belly)" opacity="0.34" />
+                      <ellipse cx="-11" cy="-3" rx="4.2" ry="2.8" fill="var(--frog-cheek)" />
+                      <ellipse cx="11" cy="-3" rx="4.2" ry="2.8" fill="var(--frog-cheek)" />
+                      <circle cx="-7.5" cy="-12" r="6.2" fill="#fffdf5" />
+                      <circle cx="7.5" cy="-12" r="6.2" fill="#fffdf5" />
+                      <circle cx="-7.5" cy="-12.5" r="3.8" fill="#18222b" />
+                      <circle cx="7.5" cy="-12.5" r="3.8" fill="#18222b" />
+                      <circle cx="-8.8" cy="-13.8" r="1.4" fill="#ffffff" />
+                      <circle cx="6.2" cy="-13.8" r="1.4" fill="#ffffff" />
+                      <path d="M -5.5 -2 Q 0 2.5 5.5 -2" fill="none" stroke="#18222b" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                  <span class="frog-badge">2</span>
+                </div>
+              </div>
+
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="rotate(-62 50 50)">
+                      <path d="M 65 50 Q 82 47 93 40 A 45 45 0 1 0 93 60 Q 82 53 65 50 Z" fill="url(#leap-pad-grad)" stroke="var(--pad-rim)" stroke-width="2" />
+                      <path d="M 50 50 Q 64 60 80 74 M 50 50 Q 48 68 46 86 M 50 50 Q 32 60 20 72 M 50 50 Q 28 45 14 42 M 50 50 Q 36 28 28 16 M 50 50 Q 62 28 74 18" fill="none" stroke="var(--pad-vein)" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                  <span class="pad-numeral">2</span>
+                  <span class="dewdrops" aria-hidden="true">
+                    <span class="dewdrop dewdrop--2"></span>
+                    <span class="dewdrop dewdrop--2"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <div class="pad-target-halo" aria-hidden="true"></div>
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="rotate(-155 50 50)">
+                      <path d="M 65 50 Q 82 47 93 40 A 45 45 0 1 0 93 60 Q 82 53 65 50 Z" fill="url(#leap-pad-grad)" stroke="var(--target-halo)" stroke-width="2.5" />
+                      <path d="M 50 50 Q 64 60 80 74 M 50 50 Q 48 68 46 86 M 50 50 Q 32 60 20 72 M 50 50 Q 28 45 14 42 M 50 50 Q 36 28 28 16 M 50 50 Q 62 28 74 18" fill="none" stroke="var(--pad-vein)" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                  <span class="pad-numeral">2</span>
+                  <span class="dewdrops" aria-hidden="true">
+                    <span class="dewdrop dewdrop--2"></span>
+                    <span class="dewdrop dewdrop--2"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="46" fill="url(#leap-lotus-pad)" stroke="var(--pad-rim)" stroke-width="2" />
+                    <g transform="translate(50 50)">
+                      <g fill="var(--lotus-outer)">
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(45)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(90)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(135)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(180)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(225)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(270)" />
+                        <ellipse cx="0" cy="-21" rx="9.5" ry="18" transform="rotate(315)" />
+                      </g>
+                      <g fill="var(--lotus-inner)" transform="rotate(22.5)">
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" />
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" transform="rotate(60)" />
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" transform="rotate(120)" />
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" transform="rotate(180)" />
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" transform="rotate(240)" />
+                        <ellipse cx="0" cy="-15" rx="7.5" ry="14" transform="rotate(300)" />
+                      </g>
+                      <circle cx="0" cy="0" r="10.5" fill="var(--lotus-core)" />
+                      <circle cx="-2.5" cy="-2.5" r="3" fill="var(--lotus-tip)" opacity="0.7" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Row 2: All 4 sunken -->
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+
+              <!-- Row 3: (3,0) sunken, (3,1) Pad 2, (3,2) Pad 1, (3,3) sunken -->
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="rotate(-32 50 50)">
+                      <path d="M 65 50 Q 82 47 93 40 A 45 45 0 1 0 93 60 Q 82 53 65 50 Z" fill="url(#leap-pad-grad)" stroke="var(--pad-rim)" stroke-width="2" />
+                      <path d="M 50 50 Q 64 60 80 74 M 50 50 Q 48 68 46 86 M 50 50 Q 32 60 20 72 M 50 50 Q 28 45 14 42 M 50 50 Q 36 28 28 16 M 50 50 Q 62 28 74 18" fill="none" stroke="var(--pad-vein)" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                  <span class="pad-numeral">2</span>
+                  <span class="dewdrops" aria-hidden="true">
+                    <span class="dewdrop dewdrop--2"></span>
+                    <span class="dewdrop dewdrop--2"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pond-cell">
+                <div class="pad-active">
+                  <svg class="pad-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <g transform="rotate(168 50 50)">
+                      <path d="M 65 50 Q 82 47 93 40 A 45 45 0 1 0 93 60 Q 82 53 65 50 Z" fill="url(#leap-pad-grad)" stroke="var(--pad-rim)" stroke-width="2" />
+                      <path d="M 50 50 Q 64 60 80 74 M 50 50 Q 48 68 46 86 M 50 50 Q 32 60 20 72 M 50 50 Q 28 45 14 42 M 50 50 Q 36 28 28 16 M 50 50 Q 62 28 74 18" fill="none" stroke="var(--pad-vein)" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                  <span class="pad-numeral">1</span>
+                  <span class="dewdrops" aria-hidden="true">
+                    <span class="dewdrop dewdrop--1"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pond-cell"><div class="pad-sunken"></div></div>
+            </div>
+
+            <!-- Dashed white vault arc from (1,0) over (1,1) onto highlighted target (1,2) -->
+            <svg class="vault-arc-overlay" viewBox="0 0 400 400" aria-hidden="true">
+              <path d="M 48 112 Q 149 52 248 108" fill="none" stroke="var(--target-halo)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" />
+              <circle cx="250" cy="110" r="5" fill="var(--target-halo)" />
+            </svg>
+          </div>
+
+          <figcaption class="pond-showcase-caption">
+            Jump 2 right over the middle pad, loop down through 1 and 2, then finish on the lotus.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- How to Play Section -->
+      <section class="section" id="how-to-play" aria-labelledby="how-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">One Simple Rule</p>
+            <h2 id="how-heading" style="margin-bottom: 0;">How to Play</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="pond-card step-card">
+            <div class="step-header">
+              <span class="step-number">1</span>
+              <h3>Jump exact distance</h3>
+            </div>
+            <p>Each lily pad carries a number from 1 to 4 and matching dewdrop pips. Swipe anywhere or tap a glowing pad to leap that exact number of spaces up, down, left, or right—vaulting right over pads or open water in between.</p>
+          </article>
+
+          <article class="pond-card step-card">
+            <div class="step-header">
+              <span class="step-number">2</span>
+              <h3>Pads sink behind you</h3>
+            </div>
+            <p>Every pad you leave sinks softly beneath the pond. You cannot land on the same pad twice, so clearing every tile means finding a single unbroken Hamiltonian trail across the pond.</p>
+          </article>
+
+          <article class="pond-card step-card">
+            <div class="step-header">
+              <span class="step-number">3</span>
+              <h3>Finish on the lotus</h3>
+            </div>
+            <p>Land on the blooming magenta lotus as your very last move. Arrive too early with floating pads left behind, and the shy lotus closes until you step back with Undo.</p>
+          </article>
+        </div>
+
+        <div class="pond-well" style="margin-top: 14px;">
+          <strong>Tip:</strong> Press and hold any lily pad or the lotus inside the app to peek its incoming and outgoing jump connections without making a move.
+        </div>
+      </section>
+
+      <!-- Key Features Section -->
+      <section class="section" aria-labelledby="features-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Built for Calm Focus</p>
+            <h2 id="features-heading" style="margin-bottom: 0;">Designed around the puzzle</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="pond-card feature-card">
+            <span class="feature-tag">001 · 002 · 003 DAILY</span>
+            <h3>Three Free Daily Ponds</h3>
+            <p>Start every day with three deterministic puzzles—Warm-up, Standard, and Deep. Every board is generated on-device and verified by an exact bitmask solver for 100% solvability and a strictly unique solution.</p>
+          </article>
+
+          <article class="pond-card feature-card">
+            <span class="feature-tag">XXXX-XXXX</span>
+            <h3>Offline Shareable Board Codes</h3>
+            <p>Every puzzle carries a self-contained 8-character Crockford Base32 code. Share spoiler-free results or copy a board code to challenge a friend—even on a flight with zero connectivity.</p>
+          </article>
+
+          <article class="pond-card feature-card">
+            <span class="feature-tag">UNDO · PEEK · HINTS</span>
+            <h3>Thoughtful Tactical Assists</h3>
+            <p>Rapid-input queuing keeps fast swipes snappy, unlimited Undo lets you backtrack from dead ends, and optional Stranded Pad warnings highlight unreachable tiles before you lock yourself out.</p>
+          </article>
+
+          <article class="pond-card feature-card">
+            <span class="feature-tag">SUNLIT &amp; FIREFLY</span>
+            <h3>Living Pond Craft &amp; Accessibility</h3>
+            <p>Switch seamlessly between Sunlit Pond (Light) and Firefly Pond (Dark), with mute-switch-compliant procedural pond audio, Core Haptics, full VoiceOver announcements, and Reduce Motion support.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Four Board Tiers -->
+      <section class="section" aria-labelledby="tiers-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Four Sculpted Sizes</p>
+            <h2 id="tiers-heading" style="margin-bottom: 0;">Pond Difficulty Tiers</h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="pond-card tier-card tier-card--1">
+            <span class="tier-size">4×4</span>
+            <h3>Warm-up</h3>
+            <p class="tier-meta">Jumps 1–3 · 16 pads</p>
+            <p>Breezy 4×4 boards to wake up your spatial intuition in a minute or two.</p>
+          </article>
+
+          <article class="pond-card tier-card tier-card--2">
+            <span class="tier-size">5×5</span>
+            <h3>Standard</h3>
+            <p class="tier-meta">Jumps 1–3 · 20 pads · 5 open water</p>
+            <p>Sculpted open-water cutouts create clever bridges and tight corners.</p>
+          </article>
+
+          <article class="pond-card tier-card tier-card--3">
+            <span class="tier-size">5×5</span>
+            <h3>Deep</h3>
+            <p class="tier-meta">Jumps 1–3 · 23 pads · 2 open water</p>
+            <p>Dense 5×5 grids packed with deceptive traps and longer chains.</p>
+          </article>
+
+          <article class="pond-card tier-card tier-card--4">
+            <span class="tier-size">6×6</span>
+            <h3>Master</h3>
+            <p class="tier-meta">Jumps 1–4 · 28 pads · 8 open water</p>
+            <p>Expansive 6×6 boards introducing 4-tile leaps across sculpted water.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- LEAP+ One-Time Unlock Showcase -->
+      <section class="section pond-card pond-card--strong" aria-labelledby="leap-plus-heading">
+        <div class="leap-plus-header">
+          <div>
+            <p class="section-eyebrow">Optional Upgrade</p>
+            <h2 id="leap-plus-heading" style="margin-bottom: 0;">LEAP+ — Unlock Everything Forever</h2>
+          </div>
+          <span class="badge-gold">One-Time Unlock · No Subscriptions</span>
+        </div>
+
+        <p>
+          Today's three daily puzzles and sharing friend board codes stay free forever. If you want deeper ponds and cross-device backup, a single one-time purchase with Family Sharing unlocks every LEAP+ mode permanently:
+        </p>
+
+        <ul class="unlock-list">
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Endless &amp; 6×6 Master</strong>
+              <span>Keep playing daily boards 004–999 alternating 6×6 Master and 5×5 Deep.</span>
+            </div>
+          </li>
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Full Daily Archive</strong>
+              <span>Browse any calendar day since launch, revisit missed ponds, and complete full months.</span>
+            </div>
+          </li>
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Custom Tier Practice</strong>
+              <span>Generate fresh, uniquely solvable boards on demand in Warm-up, Standard, Deep, or Master.</span>
+            </div>
+          </li>
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Pond Journal &amp; Deep Stats</strong>
+              <span>Explore your collectible trail gallery, 30-day activity heatmap, and per-tier best times.</span>
+            </div>
+          </li>
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Automatic iCloud Sync</strong>
+              <span>Back up streaks, completions, and settings silently across your devices with no accounts.</span>
+            </div>
+          </li>
+          <li class="unlock-item">
+            <span class="unlock-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Family Sharing Included</strong>
+              <span>Share one LEAP+ unlock with your Family Sharing group at no extra cost.</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Support & Privacy Call to Action -->
+      <section class="section pond-card" aria-labelledby="cta-heading">
+        <div class="section-header" style="margin-bottom: 8px;">
+          <div>
+            <p class="section-eyebrow">Help &amp; Transparency</p>
+            <h2 id="cta-heading" style="margin-bottom: 0;">Questions or Feedback?</h2>
+          </div>
+        </div>
+        <p>Need help restoring a purchase, sharing a board code, or checking how Leap handles your data?</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="support.html">Visit Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Leap</span>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
