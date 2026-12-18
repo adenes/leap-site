@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play This Leap Pond — Shared Board</title>
+  <meta name="description" content="Open this shared Leap puzzle board directly in the Leap iPhone app or copy its offline board code.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1791a3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2134">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Play This Leap Pond">
+  <meta property="og:description" content="Open this shared Leap puzzle board directly in the Leap iPhone app or copy its offline board code.">
+  <meta property="og:image" content="https://adenes.github.io/leap-site/assets/app-icon-light.png">
+  <!-- Uncomment once published on the App Store to enable Safari's Smart App Banner:
+  <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID">
+  -->
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)" href="assets/favicon-light.png">
+  <link rel="icon" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" href="assets/favicon-dark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ambient Living Pond Backdrop -->
+  <div class="pond-backdrop" aria-hidden="true">
+    <div class="pond-caustic pond-caustic--1"></div>
+    <div class="pond-caustic pond-caustic--2"></div>
+    <div class="pond-caustic pond-caustic--3"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--tl"></div>
+    <div class="pond-leaf-silhouette pond-leaf-silhouette--br"></div>
+    <div class="pond-firefly pond-firefly--1"></div>
+    <div class="pond-firefly pond-firefly--2"></div>
+    <div class="pond-firefly pond-firefly--3"></div>
+    <div class="pond-firefly pond-firefly--4"></div>
+    <div class="pond-firefly pond-firefly--5"></div>
+  </div>
+
+  <!-- Shared Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-link" href="index.html">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+            <img class="brand-icon" src="assets/app-icon-light.png" alt="Leap app icon" width="40" height="40">
+          </picture>
+          <span class="brand-wordmark">LEAP</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Overview</a>
+          <a class="nav-link" href="support.html">Support</a>
+          <a class="nav-link" href="privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <!-- Valid Shared Board Card -->
+      <section class="pond-card board-invite-card" id="board-valid" aria-labelledby="board-title" hidden>
+        <div class="hero-brand-row">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+            <img class="hero-app-icon" src="assets/app-icon-light.png" alt="Leap frog perched on an emerald lily pad" width="68" height="68">
+          </picture>
+          <div>
+            <p class="section-eyebrow">Shared Leap Pond</p>
+            <h1 id="board-title" style="margin-bottom: 0;">Play This Pond</h1>
+          </div>
+        </div>
+
+        <p class="hero-lead" style="margin-bottom: 1rem;">
+          Someone challenged you to a solver-verified Leap board. Open it directly on iPhone or copy the offline code to play the exact same lily pads.
+        </p>
+
+        <div class="board-tier-row">
+          <span class="tier-size" id="board-tier-badge">5×5 Standard</span>
+          <span class="board-meta-text" id="board-meta-text">20 lily pads · Jumps 1–3 · 100% offline</span>
+        </div>
+
+        <div class="pond-well board-code-well">
+          <div>
+            <span class="board-code-label">Board Code</span>
+            <div class="board-code-value" id="board-code-display">XXXX-XXXX</div>
+          </div>
+          <button class="btn btn-secondary btn-compact" id="copy-code-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-code-label">Copy Code</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" id="open-in-app-btn" href="leap://board/">
+            Open in Leap
+          </a>
+          <button class="btn btn-secondary" id="copy-link-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span id="copy-link-label">Copy Link</span>
+          </button>
+          <!-- App Store CTA placeholder once published:
+          <a class="btn btn-secondary" href="https://apps.apple.com/app/idYOUR_APP_ID">Get Leap on the App Store</a>
+          -->
+          <a class="btn btn-secondary" href="index.html">About Leap</a>
+        </div>
+
+        <div class="pond-well board-steps">
+          <h2 style="font-size: 1rem; margin-bottom: 0.45rem;">Opening manually in Leap</h2>
+          <ol>
+            <li>Tap <strong>Copy Code</strong> above to copy <code id="manual-code-inline">XXXX-XXXX</code>.</li>
+            <li>Open <strong>Leap</strong> on iPhone and tap the board code pill in the top bar.</li>
+            <li>Tap <strong>Paste</strong>, then tap <strong>Play Board</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Invalid Board Code Banner -->
+      <section class="pond-card page-hero board-invalid-card" id="board-invalid" aria-labelledby="invalid-title" hidden>
+        <p class="section-eyebrow board-warning-eyebrow">Invalid Board Link</p>
+        <h1 id="invalid-title">Unrecognized Board Code</h1>
+        <p id="invalid-code-message" style="max-width: 64ch;">
+          Unrecognized board code. Check for typos and try again.
+        </p>
+        <div class="pond-well" style="margin-top: 12px;">
+          <span>Provided value:</span> <code id="invalid-code-raw"></code>
+        </div>
+      </section>
+
+      <!-- Interactive Board Code Lookup / Switcher -->
+      <section class="section pond-card board-lookup-card" id="board-lookup-card" aria-labelledby="board-lookup-heading">
+        <p class="section-eyebrow">Offline Board Lookup</p>
+        <h2 id="board-lookup-heading" style="margin-bottom: 0.35rem;">Open a Leap Board</h2>
+        <p id="board-lookup-subtitle" style="max-width: 64ch;">
+          Enter an 8-character board code or paste a friend’s shared Leap result to verify it and generate its direct link.
+        </p>
+
+        <form class="board-lookup-form" id="board-lookup-form" novalidate>
+          <label class="board-input-label" for="board-code-input">Board code</label>
+          <div class="board-lookup-row">
+            <input
+              class="board-code-input"
+              id="board-code-input"
+              name="code"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="80"
+              placeholder="XXXX-XXXX"
+              aria-describedby="lookup-status"
+            >
+            <button class="btn btn-primary" type="submit">Open Board</button>
+          </div>
+          <p class="board-lookup-status" id="lookup-status" aria-live="polite">
+            Paste an 8-character code (XXXX-XXXX) or a full Leap share caption.
+          </p>
+        </form>
+      </section>
+
+      <noscript>
+        <section class="section pond-card">
+          <h2>JavaScript Required for Code Preview</h2>
+          <p>
+            Board links store an 8-character code after <code>?code=</code> in your browser’s address bar (for example, <code>K7M2-X9Q4</code>).
+          </p>
+          <p>
+            Copy that 8-character code from the address bar, open <strong>Leap</strong> on your iPhone, tap the board code pill in the top bar, and tap <strong>Paste</strong> &rarr; <strong>Play Board</strong>.
+          </p>
+        </section>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Leap</span>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="board.js" defer></script>
+</body>
+</html>

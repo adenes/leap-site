@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "38654ABKL9.com.leapgame.leap"
+        ],
+        "components": [
+          {
+            "/": "/leap-site/board.html",
+            "?": {
+              "code": "?*"
+            },
+            "comment": "Matches Leap board Universal Links when hosted under /leap-site/"
+          },
+          {
+            "/": "/board.html",
+            "?": {
+              "code": "?*"
+            },
+            "comment": "Matches Leap board Universal Links when hosted at a custom domain root"
+          }
+        ]
+      }
+    ]
+  }
+}
