@@ -980,22 +980,28 @@ main {
   background: rgba(166, 247, 178, 0.18);
   border: 1px solid var(--positive-ink);
   color: var(--positive-ink);
-  display: grid;
-  place-items: center;
-  font-size: 0.8rem;
-  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.unlock-item strong {
+.unlock-check svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.unlock-item > div strong {
   display: block;
   color: var(--ink-primary);
   font-size: 0.98rem;
   margin-bottom: 2px;
 }
 
-.unlock-item span {
+.unlock-item > div span {
   display: block;
   font-size: 0.88rem;
   color: var(--ink-muted);
