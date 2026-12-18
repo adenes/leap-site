@@ -1144,6 +1144,167 @@ main {
 }
 
 /* ==========================================================================
+   Board Universal Link Subpage
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.board-invite-card {
+  padding: 32px;
+}
+
+.board-tier-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+
+.tier-badge--1 { border-color: rgba(255, 240, 124, 0.55); color: var(--dist-1); }
+.tier-badge--2 { border-color: rgba(116, 232, 255, 0.55); color: var(--dist-2); }
+.tier-badge--3 { border-color: rgba(255, 176, 103, 0.55); color: var(--dist-3); }
+.tier-badge--4 { border-color: rgba(222, 166, 255, 0.55); color: var(--dist-4); }
+
+.board-meta-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.board-code-well {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+}
+
+.board-code-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.board-code-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  text-shadow: 0 2px 6px var(--water-shadow);
+}
+
+.btn-compact {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  border-radius: 14px;
+}
+
+.btn.is-copied {
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--cta-top) 0%, var(--cta-bottom) 100%);
+  border-color: var(--pad-rim);
+}
+
+.board-steps {
+  margin-top: 20px;
+}
+
+.board-steps ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--ink-body);
+}
+
+.board-steps li + li {
+  margin-top: 0.35rem;
+}
+
+.board-warning-eyebrow {
+  color: var(--warning-ink);
+}
+
+.board-lookup-card.is-secondary {
+  margin-top: 22px;
+}
+
+.board-lookup-form {
+  margin-top: 12px;
+}
+
+.board-input-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.board-lookup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.board-code-input {
+  flex: 1 1 220px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--radius-well);
+  background: var(--well-fill);
+  border: 1.5px solid var(--chrome-border);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  text-transform: uppercase;
+}
+
+.board-code-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.65;
+}
+
+.board-code-input:focus {
+  outline: none;
+  border-color: var(--lotus-core);
+  box-shadow: 0 0 0 3px rgba(255, 209, 71, 0.25);
+}
+
+.board-lookup-status {
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.board-lookup-status.is-valid {
+  color: var(--positive-ink);
+}
+
+.board-lookup-status.is-error {
+  color: var(--warning-ink);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -1197,8 +1358,19 @@ main {
 
   .pond-card,
   .page-hero,
-  .prose-card {
+  .prose-card,
+  .board-invite-card {
     padding: 20px 18px;
+  }
+
+  .board-code-well {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .board-code-well .btn-compact,
+  .board-lookup-row .btn {
+    width: 100%;
   }
 
   .grid-2,
